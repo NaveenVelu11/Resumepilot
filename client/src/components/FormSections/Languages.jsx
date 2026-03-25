@@ -22,10 +22,10 @@ export default function Languages({ data, onChange }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-sm text-gray-700 dark:text-gray-200 flex items-center gap-2">
+        <h2 className="text-luxury flex items-center gap-2">
           <FiGlobe size={14} className="text-indigo-500" /> Languages
         </h2>
-        <button onClick={add} className="btn-secondary text-xs py-1.5 flex items-center gap-1">
+        <button onClick={add} className="btn-secondary text-luxury text-[10px] py-1.5 flex items-center gap-1">
           <FiPlus size={12} /> Add
         </button>
       </div>

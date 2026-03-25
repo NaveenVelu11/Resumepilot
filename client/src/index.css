@@ -377,39 +377,113 @@
    FORM DARK (Builder panel — same dark system)
 ═══════════════════════════════════════════════ */
 .form-dark .field-label,
-.form-dark label { color: var(--token-text-secondary) !important; }
+.form-dark label { 
+  color: rgba(255,255,255,0.85) !important; /* Brighter, highly visible labels */
+  font-size: 11px !important; /* Slightly larger for readability */
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
 
 .form-dark .input,
 .form-dark input,
 .form-dark textarea,
 .form-dark select {
-  background: rgba(255, 255, 255, 0.03) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-  color: #f1f5f9 !important;
+  background: rgba(255, 255, 255, 0.04) !important; /* Brighter input background */
+  border-color: rgba(255, 255, 255, 0.12) !important; /* Stronger border */
+  color: #ffffff !important; /* Pure white text */
   border-width: 1px !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important; /* More readable input text */
   transition: all 0.2s ease !important;
 }
+.form-dark .input:hover,
+.form-dark input:hover,
+.form-dark textarea:hover { background: rgba(255, 255, 255, 0.03) !important; }
 .form-dark .input:focus,
 .form-dark input:focus,
 .form-dark textarea:focus {
-  border-color: var(--color-accent-500) !important;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(99, 102, 241, 0.8) !important; /* Stronger Indigo Focus */
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), 0 0 20px rgba(99, 102, 241, 0.1) !important;
+  background: rgba(99, 102, 241, 0.08) !important;
 }
 .form-dark .input::placeholder,
 .form-dark input::placeholder,
-.form-dark textarea::placeholder { color: var(--token-text-tertiary) !important; }
+.form-dark textarea::placeholder { color: rgba(255,255,255,0.4) !important; } /* High contrast placeholder */
 
+/* Force Card & Accordion overrides */
 .form-dark .card,
 .form-dark .accordion-item {
   background: rgba(255, 255, 255, 0.02) !important;
-  border-color: rgba(255, 255, 255, 0.05) !important;
-  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
 }
-.form-dark .accordion-trigger:hover,
-.form-dark .card button:hover { background: rgba(255, 255, 255, 0.04) !important; }
-.form-dark h2, .form-dark h3 { color: var(--token-text-primary) !important; }
+/* Revert light-mode Tailwind classes dynamically inside form-dark, avoiding popups */
+.form-dark .card.bg-white, .form-dark .accordion-item.dark\:bg-gray-800 { background: transparent !important; }
+.form-dark .border-t, .form-dark .dark\:border-gray-700 { border-color: rgba(255,255,255,0.06) !important; }
+
+/* Custom Luxury Dropdowns & Auto-completes */
+.form-dark .absolute.z-20,
+.form-dark .absolute.z-30 {
+  background: rgba(15, 15, 20, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(99, 102, 241, 0.5) !important;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 20px rgba(99,102,241,0.2) !important;
+  z-index: 100 !important;
+}
+.form-dark .absolute.z-20 button,
+.form-dark .absolute.z-30 button {
+  color: #a5b4fc !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 10px 14px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+.form-dark .absolute.z-20 button:hover,
+.form-dark .absolute.z-30 button:hover {
+  background: rgba(99, 102, 241, 0.25) !important;
+  color: #fff !important;
+}
+
+/* Base Select Options */
+.form-dark select option {
+  background: #0f0f15 !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  padding: 10px !important;
+}
+
+.form-dark button.w-full.flex,
+.form-dark .accordion-trigger {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 14px 16px !important;
+  color: #fff !important;
+  transition: all 0.2s ease !important;
+}
+.form-dark button.w-full.flex:hover,
+.form-dark .accordion-trigger:hover { 
+  background: rgba(99, 102, 241, 0.08) !important; 
+  color: #818cf8 !important;
+}
+.form-dark h2, .form-dark h3, .form-dark span.truncate { 
+  color: rgba(255,255,255,0.85) !important; 
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Base Luxury Text Definition */
+.text-luxury {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
 
 .form-dark .btn-secondary {
   background: rgba(255, 255, 255, 0.04) !important;

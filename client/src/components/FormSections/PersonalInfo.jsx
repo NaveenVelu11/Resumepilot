@@ -18,16 +18,7 @@ function GlowField({ label, icon: Icon, children }) {
   const [focused, setFocused] = useState(false);
   return (
     <div className="relative group">
-      <label style={{
-        display: 'block',
-        fontSize: '10px',
-        fontWeight: 600,
-        letterSpacing: '0.06em',
-        textTransform: 'uppercase',
-        color: focused ? '#818cf8' : 'rgba(255,255,255,0.35)',
-        marginBottom: '6px',
-        transition: 'color 150ms',
-      }}>{label}</label>
+      <label className="block text-luxury text-[10px] mb-2" style={{ color: focused ? "#818cf8" : "rgba(255,255,255,0.6)", transition: "color 150ms" }}>{label}</label>
       <div className="relative"
         onFocusCapture={() => setFocused(true)}
         onBlurCapture={() => setFocused(false)}>
@@ -95,9 +86,7 @@ export default function PersonalInfo({ data, onChange }) {
 
   return (
     <div className="space-y-4">
-      <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', letterSpacing: '-0.01em' }}>
-        Personal Information
-      </h2>
+      <h2 className="text-luxury mb-4">Personal Information</h2>
 
       <div className="grid grid-cols-2 gap-3">
         {['firstName', 'lastName'].map(name => {
@@ -169,12 +158,7 @@ export default function PersonalInfo({ data, onChange }) {
       {/* Summary */}
       <div className="relative group">
         <div className="flex items-center justify-between mb-1.5">
-          <label style={{
-            fontSize: '10px', fontWeight: 600, letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            color: summaryFocused ? '#818cf8' : 'rgba(255,255,255,0.35)',
-            transition: 'color 150ms',
-          }}>Professional Summary</label>
+          <label className="block text-luxury text-[10px] mb-2" style={{ color: summaryFocused ? "#818cf8" : "rgba(255,255,255,0.6)", transition: "color 150ms" }}>Professional Summary</label>
           <button onClick={generateSummary} disabled={aiLoading}
             className="flex items-center gap-1 transition-opacity disabled:opacity-40"
             style={{ fontSize: '11px', fontWeight: 600, color: '#818cf8' }}>

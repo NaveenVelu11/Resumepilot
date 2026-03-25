@@ -19,10 +19,10 @@ export default function Achievements({ data, onChange }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-sm text-gray-700 dark:text-gray-200 flex items-center gap-2">
+        <h2 className="text-luxury flex items-center gap-2">
           <FiStar size={14} className="text-indigo-500" /> Achievements
         </h2>
-        <button onClick={add} className="btn-secondary text-xs py-1.5 flex items-center gap-1">
+        <button onClick={add} className="btn-secondary text-luxury text-[10px] py-1.5 flex items-center gap-1">
           <FiPlus size={12} /> Add
         </button>
       </div>
@@ -38,7 +38,7 @@ export default function Achievements({ data, onChange }) {
           <button
             onClick={() => setExpanded(expanded === i ? -1 : i)}
             className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-            <span className="text-sm font-medium truncate">{ach.title || `Achievement ${i + 1}`}</span>
+            <span className="text-luxury text-[11px] truncate tracking-wider">{ach.title || `Achievement ${i + 1}`}</span>
             <div className="flex items-center gap-2">
               <button onClick={(e) => { e.stopPropagation(); remove(i); }}
                 className="text-red-400 hover:text-red-600 p-1"><FiTrash2 size={13} /></button>
@@ -49,22 +49,22 @@ export default function Achievements({ data, onChange }) {
           {expanded === i && (
             <div className="px-4 pb-4 space-y-3 border-t border-gray-100 dark:border-gray-700 pt-3">
               <div>
-                <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Achievement Title</label>
+                <label className="block text-luxury text-[10px] mb-2">Achievement Title</label>
                 <input value={ach.title} onChange={e => update(i, 'title', e.target.value)}
                   className="input" placeholder="1st Place — National Hackathon 2023" />
               </div>
               <div>
-                <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Issuer / Organization</label>
+                <label className="block text-luxury text-[10px] mb-2">Issuer / Organization</label>
                 <input value={ach.issuer} onChange={e => update(i, 'issuer', e.target.value)}
                   className="input" placeholder="Google, IEEE, University..." />
               </div>
               <div>
-                <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Date</label>
+                <label className="block text-luxury text-[10px] mb-2">Date</label>
                 <input value={ach.date} onChange={e => update(i, 'date', e.target.value)}
                   className="input" placeholder="Oct 2023" />
               </div>
               <div>
-                <label className="block text-xs font-medium mb-2 text-gray-600 dark:text-gray-400">Description & Bullets</label>
+                <label className="block text-luxury text-[10px] mb-2">Description & Bullets</label>
                 <DescriptionWithBullets
                   description={ach.description || ''}
                   bullets={ach.bullets || []}

@@ -56,8 +56,8 @@ export default function Education({ data, onChange }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-sm text-gray-700 dark:text-gray-200">Education</h2>
-        <button onClick={add} className="btn-secondary text-xs py-1.5 flex items-center gap-1">
+        <h2 className="text-luxury">Education</h2>
+        <button onClick={add} className="btn-secondary text-luxury text-[10px] py-1.5 flex items-center gap-1">
           <FiPlus size={12} /> Add
         </button>
       </div>
@@ -74,7 +74,7 @@ export default function Education({ data, onChange }) {
             onClick={() => setExpanded(expanded === i ? -1 : i)}
             className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           >
-            <span className="text-sm font-medium truncate">{edu.school || `Education ${i + 1}`}</span>
+            <span className="text-luxury text-[11px] truncate tracking-wider">{edu.school || `Education ${i + 1}`}</span>
             <div className="flex items-center gap-2">
               <button onClick={e => { e.stopPropagation(); remove(i); }} className="text-red-400 hover:text-red-600 p-1">
                 <FiTrash2 size={13} />
@@ -86,7 +86,7 @@ export default function Education({ data, onChange }) {
           {expanded === i && (
             <div className="px-4 pb-4 space-y-3 border-t border-gray-100 dark:border-gray-700 pt-3">
               <div>
-                <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">School / University</label>
+                <label className="block text-luxury text-[10px] mb-2">School / University</label>
                 <input
                   value={edu.school}
                   onChange={e => update(i, 'school', e.target.value)}
@@ -95,7 +95,7 @@ export default function Education({ data, onChange }) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Degree</label>
+                  <label className="block text-luxury text-[10px] mb-2">Degree</label>
                   <select
                     value={edu.degree}
                     onChange={e => update(i, 'degree', e.target.value)}
@@ -106,7 +106,7 @@ export default function Education({ data, onChange }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Field of Study</label>
+                  <label className="block text-luxury text-[10px] mb-2">Field of Study</label>
                   <input
                     value={edu.field}
                     onChange={e => update(i, 'field', e.target.value)}
@@ -116,24 +116,24 @@ export default function Education({ data, onChange }) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Start Date</label>
+                  <label className="block text-luxury text-[10px] mb-2">Start Date</label>
                   <MonthYearPicker value={edu.startDate} onChange={v => update(i, 'startDate', v)} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">End Date</label>
+                  <label className="block text-luxury text-[10px] mb-2">End Date</label>
                   <MonthYearPicker value={edu.endDate} onChange={v => update(i, 'endDate', v)} />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">GPA (optional)</label>
+                <label className="block text-luxury text-[10px] mb-2">GPA (optional)</label>
                 <input
                   value={edu.gpa}
                   onChange={e => update(i, 'gpa', e.target.value)}
                   className="input" placeholder="3.8" />
               </div>
               <div>
-                <label className="block text-xs font-medium mb-2 text-gray-600 dark:text-gray-400">Notes / Bullets (optional)</label>
+                <label className="block text-luxury text-[10px] mb-2">Notes / Bullets (optional)</label>
                 <DescriptionWithBullets
                   description={edu.description || ''}
                   bullets={edu.bullets || []}

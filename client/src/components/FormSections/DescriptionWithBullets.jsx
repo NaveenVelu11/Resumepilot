@@ -77,7 +77,7 @@ export default function DescriptionWithBullets({ description = '', bullets = [],
                   type="button"
                   onClick={convertToBullets}
                   title="Convert to bullet points"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-semibold transition-all"
+                  className="flex items-center text-luxury gap-1.5 px-3 py-1.5 rounded-md text-[10px] transition-all"
                   style={{ background: 'rgba(99,102,241,0.12)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.25)' }}
                   onMouseEnter={e => e.currentTarget.style.background = 'rgba(99,102,241,0.22)'}
                   onMouseLeave={e => e.currentTarget.style.background = 'rgba(99,102,241,0.12)'}

@@ -58,8 +58,8 @@ export default function Projects({ data, onChange }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-sm text-gray-700 dark:text-gray-200">Projects</h2>
-        <button onClick={add} className="btn-secondary text-xs py-1.5 flex items-center gap-1">
+        <h2 className="text-luxury">Projects</h2>
+        <button onClick={add} className="btn-secondary text-luxury text-[10px] py-1.5 flex items-center gap-1">
           <FiPlus size={12} /> Add
         </button>
       </div>
@@ -79,7 +79,7 @@ export default function Projects({ data, onChange }) {
               onClick={() => setExpanded(expanded === i ? -1 : i)}
               className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
-              <span className="text-sm font-medium truncate">{proj.name || `Project ${i + 1}`}</span>
+              <span className="text-luxury text-[11px] truncate tracking-wider">{proj.name || `Project ${i + 1}`}</span>
               <div className="flex items-center gap-2">
                 <button onClick={e => { e.stopPropagation(); remove(i); }} className="text-red-400 hover:text-red-600 p-1">
                   <FiTrash2 size={13} />
@@ -91,12 +91,12 @@ export default function Projects({ data, onChange }) {
             {expanded === i && (
               <div className="px-4 pb-4 space-y-3 border-t border-gray-100 dark:border-gray-700 pt-3">
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Project Name</label>
+                  <label className="block text-luxury text-[10px] mb-2">Project Name</label>
                   <input value={proj.name} onChange={e => update(i, 'name', e.target.value)} className="input" placeholder="My Awesome Project" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium mb-2 text-gray-600 dark:text-gray-400">Description & Bullets</label>
+                  <label className="block text-luxury text-[10px] mb-2">Description & Bullets</label>
                   <DescriptionWithBullets
                     description={proj.description || ''}
                     bullets={proj.bullets || []}
@@ -107,17 +107,17 @@ export default function Projects({ data, onChange }) {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">Start Date</label>
+                    <label className="block text-luxury text-[10px] mb-2">Start Date</label>
                     <MonthYearPicker value={proj.startDate} onChange={v => update(i, 'startDate', v)} />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400">End Date</label>
+                    <label className="block text-luxury text-[10px] mb-2">End Date</label>
                     <MonthYearPicker value={proj.endDate} onChange={v => update(i, 'endDate', v)} />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400 flex items-center gap-1">
+                  <label className="block text-luxury text-[10px] mb-2 flex items-center gap-1">
                     <FiExternalLink size={11} /> Live Link
                   </label>
                   <div className="relative">
@@ -130,7 +130,7 @@ export default function Projects({ data, onChange }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-gray-400 flex items-center gap-1">
+                  <label className="block text-luxury text-[10px] mb-2 flex items-center gap-1">
                     <FiGithub size={11} /> GitHub Repository
                   </label>
                   <div className="relative">
@@ -143,7 +143,7 @@ export default function Projects({ data, onChange }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium mb-2 text-gray-600 dark:text-gray-400">Technologies</label>
+                  <label className="block text-luxury text-[10px] mb-2">Technologies</label>
                   <div className="flex flex-wrap gap-1.5 mb-2 min-h-[24px]">
                     {(proj.technologies || []).map((t, j) => (
                       <span key={j} className="flex items-center gap-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-full text-xs">

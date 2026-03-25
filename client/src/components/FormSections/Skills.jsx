@@ -65,8 +65,8 @@ export default function Skills({ data, onChange }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-sm text-gray-700 dark:text-gray-200">Skills</h2>
-        <button onClick={addGroup} className="btn-secondary text-xs py-1.5 flex items-center gap-1">
+        <h2 className="text-luxury">Skills</h2>
+        <button onClick={addGroup} className="btn-secondary text-luxury text-[10px] py-1.5 flex items-center gap-1">
           <FiPlus size={12} /> Add Group
         </button>
       </div>

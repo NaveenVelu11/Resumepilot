@@ -1,0 +1,162 @@
+:root {
+  /* ── Primitive palette ── */
+  --color-ink-950: #080810;
+  --color-ink-900: #0f0f18;
+  --color-ink-800: #181824;
+  --color-ink-700: #252535;
+  --color-ink-600: #38384e;
+  --color-ink-500: #56566e;
+  --color-ink-400: #7c7c96;
+  --color-ink-300: #a6a6bc;
+  --color-ink-200: #d2d2e0;
+  --color-ink-100: #eaeaf2;
+  --color-ink-50:  #f5f5f9;
+
+  --color-accent-950: #1a1740;
+  --color-accent-900: #2d2a72;
+  --color-accent-800: #3530a0;
+  --color-accent-700: #4035c8;
+  --color-accent-600: #4c44e3;
+  --color-accent-500: #6366f1;
+  --color-accent-400: #818cf8;
+  --color-accent-300: #a5b4fc;
+  --color-accent-200: #c7d2fe;
+  --color-accent-100: #e0e7ff;
+  --color-accent-50:  #eef2ff;
+
+  --color-gold-700: #92680a;
+  --color-gold-600: #b07d12;
+  --color-gold-500: #c9a84c;
+  --color-gold-400: #d4b96a;
+  --color-gold-300: #e8c97a;
+  --color-gold-200: #f5e4b0;
+  --color-gold-100: #fef9ec;
+
+  --color-forest-600: #059669;
+  --color-forest-50:  #ecfdf5;
+  --color-amber-600:  #d97706;
+  --color-amber-50:   #fffbeb;
+  --color-wine-600:   #dc2626;
+  --color-wine-100:   #fee2e2;
+  --color-wine-50:    #fef2f2;
+
+  --color-success-500: #10b981;
+  --color-success-100: rgba(16,185,129,0.15);
+  --color-warning-500: #f59e0b;
+  --color-warning-100: rgba(245,158,11,0.15);
+  --color-danger-500:  #ef4444;
+  --color-danger-100:  rgba(239,68,68,0.15);
+
+  /* ══════════════════════════════════════
+     UNIFIED DARK THEME TOKENS
+     Same system used by ALL pages
+  ══════════════════════════════════════ */
+  --token-bg-base:         #0c0c12;
+  --token-bg-subtle:       #111118;
+  --token-bg-muted:        #16151f;
+  --token-bg-elevated:     #1c1b28;
+  --token-bg-inverse:      #f0f0f5;
+
+  --token-surface:         #111118;
+  --token-surface-raised:  #16151f;
+  --token-surface-overlay: #1c1b28;
+
+  --token-border:          rgba(255,255,255,0.07);
+  --token-border-strong:   rgba(255,255,255,0.12);
+
+  --token-text-primary:    #eeedf5;
+  --token-text-secondary:  #7c7c96;
+  --token-text-tertiary:   #3d3d52;
+  --token-text-inverse:    #0c0c12;
+  --token-text-accent:     #818cf8;
+
+  --token-accent:          #6366f1;
+  --token-accent-hover:    #818cf8;
+  --token-accent-subtle:   rgba(99,102,241,0.12);
+  --token-accent-border:   rgba(99,102,241,0.25);
+
+  --token-gold:            #c9a84c;
+  --token-gold-subtle:     rgba(201,168,76,0.12);
+
+  /* ── Spacing (4px base) ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Typography ── */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-ui:      "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "Fira Code", monospace;
+
+  --text-2xs: 10px;
+  --text-xs:  11px;
+  --text-sm:  13px;
+  --text-base:15px;
+  --text-md:  16px;
+  --text-lg:  18px;
+  --text-xl:  21px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 52px;
+
+  --leading-tight:   1.18;
+  --leading-snug:    1.38;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.75;
+  --leading-loose:   1.9;
+
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.02em;
+  --tracking-wider:    0.04em;
+  --tracking-widest:   0.12em;
+  --tracking-caps:     0.08em;
+
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-black:    900;
+
+  /* ── Radius ── */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  24px;
+  --radius-3xl:  32px;
+  --radius-full: 9999px;
+
+  /* ── Shadows (dark-tuned) ── */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.25);
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.45), 0 8px 24px rgba(0,0,0,0.3);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.55), 0 16px 48px rgba(0,0,0,0.35);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.65), 0 32px 80px rgba(0,0,0,0.4);
+  --shadow-2xl: 0 24px 64px rgba(0,0,0,0.75), 0 48px 96px rgba(0,0,0,0.5);
+  --shadow-accent:       0 2px 12px rgba(99,102,241,0.3), 0 4px 24px rgba(99,102,241,0.18);
+  --shadow-accent-hover: 0 4px 20px rgba(99,102,241,0.45), 0 8px 40px rgba(99,102,241,0.28);
+  --shadow-gold:         0 4px 20px rgba(201,168,76,0.3);
+
+  /* ── Motion ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:   100ms;
+  --duration-normal: 200ms;
+  --duration-slow:   360ms;
+
+  /* ── Layout ── */
+  --max-width:  1280px;
+  --nav-height: 56px;
+}

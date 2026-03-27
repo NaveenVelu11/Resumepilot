@@ -5,38 +5,39 @@ import toast from 'react-hot-toast';
 import { CityInput } from './formUtils';
 
 const FIELDS = [
-  { name: 'firstName',  label: 'First Name',  icon: FiUser,     placeholder: 'Alex',              col: 1 },
-  { name: 'lastName',   label: 'Last Name',   icon: FiUser,     placeholder: 'Morgan',             col: 1 },
-  { name: 'email',      label: 'Email',       icon: FiMail,     placeholder: 'alex@example.com',   col: 1, type: 'email' },
-  { name: 'phone',      label: 'Phone',       icon: FiPhone,    placeholder: '+1 555 000 1234',    col: 1 },
-  { name: 'location',   label: 'Location',    icon: FiMapPin,   placeholder: 'San Francisco, CA',  col: 1 },
-  { name: 'website',    label: 'Website',     icon: FiGlobe,    placeholder: 'yoursite.io',        col: 1 },
-  { name: 'linkedin',   label: 'LinkedIn',    icon: FiLinkedin, placeholder: 'linkedin.com/in/you', col: 2 },
+  { name: 'firstName', label: 'First Name', icon: FiUser, placeholder: 'Alex', col: 1 },
+  { name: 'lastName', label: 'Last Name', icon: FiUser, placeholder: 'Morgan', col: 1 },
+  { name: 'email', label: 'Email', icon: FiMail, placeholder: 'alex@example.com', col: 1, type: 'email' },
+  { name: 'phone', label: 'Phone', icon: FiPhone, placeholder: '+1 555 000 1234', col: 1 },
+  { name: 'location', label: 'Location', icon: FiMapPin, placeholder: 'San Francisco, CA', col: 1 },
+  { name: 'website', label: 'Website', icon: FiGlobe, placeholder: 'yoursite.io', col: 1 },
+  { name: 'linkedin', label: 'LinkedIn', icon: FiLinkedin, placeholder: 'linkedin.com/in/you', col: 2 },
 ];
 
 function GlowField({ label, icon: Icon, children }) {
   const [focused, setFocused] = useState(false);
   return (
     <div className="relative group">
-      <label className="block text-luxury text-[10px] mb-2" style={{ color: focused ? "#818cf8" : "rgba(255,255,255,0.6)", transition: "color 150ms" }}>{label}</label>
+      <label className="block text-[11px] font-bold uppercase tracking-wider mb-2 transition-colors"
+        style={{ color: focused ? "var(--token-accent)" : "var(--token-text-primary)" }}>{label}</label>
       <div className="relative"
         onFocusCapture={() => setFocused(true)}
         onBlurCapture={() => setFocused(false)}>
-        {/* Glow */}
+        {/* Soft focus shadow */}
         <div style={{
           position: 'absolute', inset: 0,
-          borderRadius: '10px',
+          borderRadius: '12px',
           opacity: focused ? 1 : 0,
-          transition: 'opacity 200ms',
-          boxShadow: '0 0 0 2px rgba(99,102,241,0.5), 0 0 20px rgba(99,102,241,0.2)',
+          transition: 'all 300ms cubic-bezier(0.16, 1, 0.3, 1)',
+          boxShadow: '0 0 0 3px var(--token-accent-subtle), var(--shadow-sm)',
           pointerEvents: 'none',
           zIndex: 1,
         }} />
         {Icon && (
-          <Icon size={13} style={{
-            position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)',
-            color: focused ? '#818cf8' : 'rgba(255,255,255,0.25)',
-            transition: 'color 150ms', zIndex: 2, pointerEvents: 'none',
+          <Icon size={16} style={{
+            position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)',
+            color: focused ? 'var(--token-accent)' : 'var(--token-text-tertiary)',
+            transition: 'color 200ms', zIndex: 10, pointerEvents: 'none',
           }} />
         )}
         {children}
@@ -49,7 +50,13 @@ export default function PersonalInfo({ data, onChange }) {
   const [aiLoading, setAiLoading] = useState(false);
   const [summaryFocused, setSummaryFocused] = useState(false);
 
-  const set = (field, value) => onChange({ ...data, [field]: value });
+  const set = (field, value) => {
+    let finalValue = value;
+    if ((field === 'firstName' || field === 'lastName') && value.length > 0) {
+      finalValue = value.charAt(0).toUpperCase() + value.slice(1);
+    }
+    onChange({ ...data, [field]: finalValue });
+  };
 
   const generateSummary = async () => {
     setAiLoading(true);
@@ -61,34 +68,11 @@ export default function PersonalInfo({ data, onChange }) {
     setAiLoading(false);
   };
 
-  const inputStyle = {
-    width: '100%',
-    padding: '9px 12px 9px 34px',
-    background: 'rgba(255,255,255,0.04)',
-    border: '1px solid rgba(255,255,255,0.08)',
-    borderRadius: '10px',
-    color: '#ffffff',
-    fontSize: '13px',
-    fontWeight: 400,
-    outline: 'none',
-    transition: 'border-color 150ms, background 150ms',
-    position: 'relative',
-    zIndex: 2,
-  };
-
-  const textareaStyle = {
-    ...inputStyle,
-    padding: '10px 12px',
-    resize: 'none',
-    minHeight: '96px',
-    lineHeight: 1.6,
-  };
-
   return (
-    <div className="space-y-4">
-      <h2 className="text-luxury mb-4">Personal Information</h2>
+    <div className="space-y-6">
+      <h2 className="text-[12px] font-black uppercase tracking-[3px] mb-6 opacity-40" style={{ color: 'var(--token-text-tertiary)' }}>Personal Details</h2>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         {['firstName', 'lastName'].map(name => {
           const f = FIELDS.find(x => x.name === name);
           return (
@@ -97,15 +81,14 @@ export default function PersonalInfo({ data, onChange }) {
                 value={data[name] || ''}
                 onChange={e => set(name, e.target.value)}
                 placeholder={f.placeholder}
-                style={inputStyle}
-                onFocus={e => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.background = 'rgba(99,102,241,0.06)'; }}
-                onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.08)'; e.target.style.background = 'rgba(255,255,255,0.04)'; }} />
+                className="w-full h-12 pl-12 pr-4 bg-white border border-[var(--token-border)] rounded-xl text-[14px] font-medium transition-all outline-none"
+                style={{ position: 'relative', zIndex: 2 }} />
             </GlowField>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         {['email', 'phone'].map(name => {
           const f = FIELDS.find(x => x.name === name);
           return (
@@ -115,23 +98,21 @@ export default function PersonalInfo({ data, onChange }) {
                 onChange={e => set(name, e.target.value)}
                 placeholder={f.placeholder}
                 type={f.type || 'text'}
-                style={inputStyle}
-                onFocus={e => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.background = 'rgba(99,102,241,0.06)'; }}
-                onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.08)'; e.target.style.background = 'rgba(255,255,255,0.04)'; }} />
+                className="w-full h-12 pl-12 pr-4 bg-white border border-[var(--token-border)] rounded-xl text-[14px] font-medium transition-all outline-none"
+                style={{ position: 'relative', zIndex: 2 }} />
             </GlowField>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         <GlowField label="Location" icon={FiMapPin}>
           <CityInput
             value={data.location || ''}
             onChange={v => set('location', v)}
             placeholder="San Francisco, CA"
-            inputStyle={inputStyle}
-            onFocus={e => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.background = 'rgba(99,102,241,0.06)'; }}
-            onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.08)'; e.target.style.background = 'rgba(255,255,255,0.04)'; }}
+            className="w-full h-12 pl-12 pr-4 bg-white border border-[var(--token-border)] rounded-xl text-[14px] font-medium transition-all outline-none"
+            style={{ position: 'relative', zIndex: 2 }}
           />
         </GlowField>
         <GlowField label="Website" icon={FiGlobe}>
@@ -139,9 +120,8 @@ export default function PersonalInfo({ data, onChange }) {
             value={data.website || ''}
             onChange={e => set('website', e.target.value)}
             placeholder="yoursite.io"
-            style={inputStyle}
-            onFocus={e => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.background = 'rgba(99,102,241,0.06)'; }}
-            onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.08)'; e.target.style.background = 'rgba(255,255,255,0.04)'; }} />
+            className="w-full h-12 pl-12 pr-4 bg-white border border-[var(--token-border)] rounded-xl text-[14px] font-medium transition-all outline-none"
+            style={{ position: 'relative', zIndex: 2 }} />
         </GlowField>
       </div>
 
@@ -150,38 +130,36 @@ export default function PersonalInfo({ data, onChange }) {
           value={data.linkedin || ''}
           onChange={e => set('linkedin', e.target.value)}
           placeholder="linkedin.com/in/you"
-          style={inputStyle}
-          onFocus={e => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.background = 'rgba(99,102,241,0.06)'; }}
-          onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.08)'; e.target.style.background = 'rgba(255,255,255,0.04)'; }} />
+          className="w-full h-12 pl-12 pr-4 bg-white border border-[var(--token-border)] rounded-xl text-[14px] font-medium transition-all outline-none"
+          style={{ position: 'relative', zIndex: 2 }} />
       </GlowField>
 
       {/* Summary */}
-      <div className="relative group">
-        <div className="flex items-center justify-between mb-1.5">
-          <label className="block text-luxury text-[10px] mb-2" style={{ color: summaryFocused ? "#818cf8" : "rgba(255,255,255,0.6)", transition: "color 150ms" }}>Professional Summary</label>
+      <div className="relative group pt-4">
+        <div className="flex items-center justify-between mb-3">
+          <label className="block text-[12px] font-bold uppercase tracking-wider transition-all" style={{ color: summaryFocused ? "var(--token-accent)" : "var(--token-text-secondary)", opacity: summaryFocused ? 1 : 0.6 }}>Professional Summary</label>
           <button onClick={generateSummary} disabled={aiLoading}
-            className="flex items-center gap-1 transition-opacity disabled:opacity-40"
-            style={{ fontSize: '11px', fontWeight: 600, color: '#818cf8' }}>
-            <FiZap size={11} /> {aiLoading ? 'Generating…' : 'AI Generate'}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all border border-blue-100 hover:bg-blue-50"
+            style={{ fontSize: '11px', fontWeight: 800, color: 'var(--token-accent)', background: 'var(--token-accent-subtle)' }}>
+            <FiZap size={12} className={aiLoading ? 'animate-pulse' : ''} /> {aiLoading ? 'GENERATING...' : 'AI ASSISTANT'}
           </button>
         </div>
         <div className="relative"
           onFocusCapture={() => setSummaryFocused(true)}
           onBlurCapture={() => setSummaryFocused(false)}>
           <div style={{
-            position: 'absolute', inset: 0, borderRadius: '10px',
-            opacity: summaryFocused ? 1 : 0, transition: 'opacity 200ms',
-            boxShadow: '0 0 0 2px rgba(99,102,241,0.5), 0 0 20px rgba(99,102,241,0.2)',
+            position: 'absolute', inset: 0, borderRadius: '16px',
+            opacity: summaryFocused ? 1 : 0, transition: 'all 300ms',
+            boxShadow: '0 0 0 3px var(--token-accent-subtle), var(--shadow-md)',
             pointerEvents: 'none', zIndex: 1,
           }} />
           <textarea
             value={data.summary || ''}
             onChange={e => set('summary', e.target.value)}
-            rows={4}
-            placeholder="Write a brief professional summary…"
-            style={textareaStyle}
-            onFocus={e => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; e.target.style.background = 'rgba(99,102,241,0.06)'; }}
-            onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.08)'; e.target.style.background = 'rgba(255,255,255,0.04)'; }} />
+            rows={5}
+            placeholder="Write a brief professional summary focusing on your key expertise…"
+            className="w-full p-4 bg-white border border-[var(--token-border)] rounded-2xl text-[14px] font-medium transition-all outline-none leading-relaxed"
+            style={{ position: 'relative', zIndex: 2 }} />
         </div>
       </div>
     </div>

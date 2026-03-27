@@ -44,10 +44,20 @@ export function normalizeResume(data = {}) {
       bullets: Array.isArray(e.bullets) ? e.bullets.filter(Boolean) : [],
     })),
 
-    skills: (data.skills || []).filter(s => Array.isArray(s.items) && s.items.some(Boolean)).map(s => ({
-      category: s.category || '',
-      items: Array.isArray(s.items) ? s.items.filter(Boolean) : [],
-    })),
+    skills: (data.skills || []).map(s => {
+      // If it's already an object with items, keep it
+      if (typeof s === 'object' && s !== null && Array.isArray(s.items)) {
+        return {
+          category: s.category || '',
+          items: s.items.filter(Boolean),
+        };
+      }
+      // If it's just a string, it might be a legacy skill or manual entry
+      if (typeof s === 'string' && s.trim()) {
+        return { category: '', items: [s.trim()] };
+      }
+      return null;
+    }).filter(s => s && s.items.length > 0),
 
     projects: (data.projects || []).map(pr => ({
       name: pr.name || '',

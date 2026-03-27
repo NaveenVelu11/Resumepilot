@@ -67,16 +67,20 @@ export function CityInput({ value, onChange, placeholder = 'City, State', inputS
         onFocus={e => { setOpen(true); onFocusProp?.(e); }}
         onBlur={e => { setTimeout(() => setOpen(false), 150); onBlurProp?.(e); }}
         placeholder={placeholder}
-        style={inputStyle}
-        className={inputStyle ? undefined : 'input'}
+        className="input pl-9"
+        style={{ position: 'relative', zIndex: 2 }}
       />
       {open && filtered.length > 0 && (
-        <div className="absolute z-30 top-full mt-1 left-0 right-0 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-lg overflow-hidden max-h-48 overflow-y-auto">
+        <div className="absolute z-30 top-full mt-1 left-0 right-0 rounded-lg shadow-md overflow-hidden max-h-48 overflow-y-auto"
+          style={{ background: 'var(--token-surface)', border: '1px solid var(--token-border)' }}>
           {filtered.map(city => (
             <button
               key={city}
               onMouseDown={() => { onChange(city); setOpen(false); }}
-              className="w-full text-left px-3 py-1.5 text-xs hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-gray-700 dark:text-gray-300 transition-colors"
+              className="w-full text-left px-3 py-2 text-xs transition-colors"
+              style={{ color: 'var(--token-text-primary)' }}
+              onMouseEnter={e => e.currentTarget.style.background = 'var(--token-bg-subtle)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
             >
               {city}
             </button>

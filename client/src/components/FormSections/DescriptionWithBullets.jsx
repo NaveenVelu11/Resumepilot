@@ -77,12 +77,12 @@ export default function DescriptionWithBullets({ description = '', bullets = [],
                   type="button"
                   onClick={convertToBullets}
                   title="Convert to bullet points"
-                  className="flex items-center text-luxury gap-1.5 px-3 py-1.5 rounded-md text-[10px] transition-all"
-                  style={{ background: 'rgba(99,102,241,0.12)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.25)' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(99,102,241,0.22)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'rgba(99,102,241,0.12)'}
+                  className="flex items-center text-apple-label gap-1.5 px-3 py-1.5 rounded-md transition-all font-medium"
+                  style={{ background: 'var(--token-bg-subtle)', color: 'var(--token-text-primary)' }}
+                  onMouseEnter={e => e.currentTarget.style.color = 'var(--token-accent)'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'var(--token-text-primary)'}
                 >
-                  <FiList size={12} /> Convert to Bullets
+                  <FiList size={12} style={{ color: 'var(--token-accent)' }} /> Convert to Bullets
                 </button>
               </div>
             )}
@@ -90,10 +90,10 @@ export default function DescriptionWithBullets({ description = '', bullets = [],
         </>
       ) : (
         <>
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 pt-1">
             {bullets.map((b, i) => (
               <div key={i} className="flex gap-2 items-start">
-                <span className="mt-2.5 text-gray-400 text-xs shrink-0">•</span>
+                <span className="mt-2 text-[16px] shrink-0" style={{ color: 'var(--token-text-tertiary)' }}>•</span>
                 <textarea
                   value={b}
                   onChange={e => updateBullet(i, e.target.value)}
@@ -111,26 +111,34 @@ export default function DescriptionWithBullets({ description = '', bullets = [],
                   rows={2}
                   placeholder="Bullet point..."
                 />
-                <div className="flex flex-col gap-1 shrink-0">
+                <div className="flex flex-col gap-1.5 shrink-0 pt-0.5">
                   <button type="button" onClick={() => improveBullet(i)} disabled={aiLoading === i} title="AI Improve"
-                    className="p-1.5 text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded disabled:opacity-40">
-                    <FiZap size={12} />
+                    className="p-1.5 rounded disabled:opacity-40 transition-colors"
+                    style={{ color: 'var(--token-accent)' }}
+                    onMouseEnter={e => e.currentTarget.style.background = 'var(--token-bg-subtle)'}
+                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                    <FiZap size={13} />
                   </button>
                   <button type="button" onClick={() => removeBullet(i)} disabled={bullets.length === 1}
-                    className="p-1.5 text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded disabled:opacity-30">
-                    <FiTrash2 size={12} />
+                    className="p-1.5 rounded disabled:opacity-30 transition-colors"
+                    style={{ color: 'var(--color-danger-500)' }}
+                    onMouseEnter={e => e.currentTarget.style.background = 'var(--color-danger-100)'}
+                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                    <FiTrash2 size={13} />
                   </button>
                 </div>
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-3 mt-1">
+          <div className="flex items-center gap-4 mt-2">
             <button type="button" onClick={addBullet}
-              className="flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-700">
+              className="flex items-center gap-1.5 text-xs font-semibold transition-colors"
+              style={{ color: 'var(--token-accent)' }}>
               <FiPlus size={11} /> Add bullet
             </button>
             <button type="button" onClick={convertToText}
-              className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-600">
+              className="flex items-center gap-1 text-[11px] font-medium transition-colors"
+              style={{ color: 'var(--token-text-tertiary)' }}>
               ↩ Back to text
             </button>
           </div>

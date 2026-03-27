@@ -17,7 +17,7 @@ export default function CardBased({ data, style }) {
   );
 
   return (
-    <div className="w-[794px] min-h-[1123px] p-10" style={{ ...buildRootStyle(style), background: '#f1f5f9' }}>
+    <div className="w-full min-h-[1123px] p-10" style={{ ...buildRootStyle(style), background: '#f1f5f9' }}>
       {/* Header card */}
       <div className="rounded-2xl text-white px-8 py-6 mb-5 flex items-center justify-between" style={{ background: `linear-gradient(135deg, ${c}, ${c}bb)` }}>
         <div>

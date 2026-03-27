@@ -6,7 +6,7 @@ export default function ModernPro({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="flex min-h-[1123px] w-[794px] bg-white" style={buildRootStyle(style)}>
+    <div className="flex h-fit min-h-[1123px] w-full bg-white print:min-h-0 print:h-auto" style={buildRootStyle(style)}>
       {/* Sidebar */}
       <div className="w-[240px] shrink-0 text-white flex flex-col" style={{ background: `color-mix(in srgb, ${c} 85%, #000 15%)` }}>
         <div className="pl-10 pr-6 pt-10 pb-6">
@@ -81,12 +81,12 @@ export default function ModernPro({ data, style }) {
       {/* Main Content */}
       <div className="flex-1 pl-6 pr-10 py-10">
         {p.summary && (
-          <Section title="Summary" style={style}>
+          <Section title="Summary" style={style} className="break-inside-avoid">
             <Text className="text-[12px]">{p.summary}</Text>
           </Section>
         )}
         {experience.length > 0 && (
-          <Section title="Experience" style={style}>
+          <Section title="Experience" style={style} className="break-inside-avoid">
             {experience.map((e, i) => <ExperienceItem key={i} {...e} style={style} />)}
           </Section>
         )}

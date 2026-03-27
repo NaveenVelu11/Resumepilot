@@ -143,21 +143,87 @@ const generateResumeHTML = (resume) => {
 const exportPDF = async (req, res, next) => {
   let browser;
   try {
-    const resume = await Resume.findOne({ _id: req.params.id, userId: req.user._id });
-    if (!resume) return res.status(404).json({ message: 'Resume not found' });
+    console.log(`Starting PDF generation for Resume ID: ${req.params.id}, User ID: ${req.user?._id}`);
+    let resume;
+    try {
+      resume = await Resume.findOne({ _id: req.params.id, userId: req.user._id });
+    } catch (dbErr) {
+      console.error('Database Query Error:', dbErr);
+      return res.status(500).json({ message: 'Database query failed', error: dbErr.message });
+    }
 
-    browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+    if (!resume) {
+      console.warn(`Resume not found for ID: ${req.params.id} and User: ${req.user?._id}`);
+      return res.status(404).json({ message: 'Resume not found' });
+    }
+
+    console.log('Resume found, launching Puppeteer...');
+
+    browser = await puppeteer.launch({
+      headless: 'new',
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--font-render-hinting=none'
+      ]
+    });
+
     const page = await browser.newPage();
-    await page.setContent(generateResumeHTML(resume), { waitUntil: 'networkidle0' });
 
-    const pdf = await page.pdf({ format: 'A4', printBackground: true, margin: { top: '0', right: '0', bottom: '0', left: '0' } });
+    // Set viewport to exact A4 width at 96dpi: 210mm = 794px
+    await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 1 });
+
+    // Redirect console messages to backend terminal
+    page.on('console', msg => console.log('PRINT PAGE LOG:', msg.text()));
+    page.on('pageerror', err => console.error('PRINT PAGE ERROR:', err.message));
+
+    const token = req.headers.authorization?.split(' ')[1];
+    const frontendUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const printUrl = `${frontendUrl.replace(/\/$/, '')}/print/${resume._id}?token=${token}`;
+
+    console.log(`Puppeteer navigating to: ${printUrl}`);
+
+    await page.goto(printUrl, {
+      waitUntil: 'networkidle0',
+      timeout: 45000
+    });
+
+    // Wait for PrintView.jsx to set the custom ready flag (waits for fonts + images + layout)
+    await page.waitForFunction('window.resumeDataLoaded === true', { timeout: 20000 });
+
+    // Extra delay to ensure all deferred layouts are complete
+    await new Promise(r => setTimeout(r, 1500));
+
+    const pdf = await page.pdf({
+      width: '210mm',
+      height: '297mm',
+      printBackground: true,
+      margin: { top: '0', right: '0', bottom: '0', left: '0' },
+      displayHeaderFooter: false
+    });
+
     await browser.close();
+    console.log('PDF generated successfully');
 
-    res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${resume.title}.pdf"` });
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="${resume.title.replace(/\s+/g, '_')}.pdf"`,
+      'Content-Length': pdf.length
+    });
+    
     res.send(pdf);
   } catch (err) {
     if (browser) await browser.close();
-    next(err);
+    console.error('--- PDF GENERATION FAILURE ---');
+    console.error('Error Message:', err.message);
+    console.error('Stack Trace:', err.stack);
+    res.status(500).json({ 
+      message: 'Failed to generate PDF', 
+      error: err.message,
+      stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
+    });
   }
 };
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useReactToPrint } from 'react-to-print';
+// import { useReactToPrint } from 'react-to-print';
 import {
   FiArrowLeft, FiDownload, FiShare2, FiCheck, FiLoader,
   FiLayout, FiSliders, FiUser, FiBook,
@@ -47,8 +47,9 @@ export default function Builder() {
   const [showGallery, setShowGallery] = useState(false);
   const [showStylePanel, setShowStylePanel] = useState(false);
   const [showImport, setShowImport] = useState(false);
-  const [zoom, setZoom] = useState(0.8);
+  const [zoom, setZoom] = useState(0.75);
   const [mobileTab, setMobileTab] = useState('form');
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const autoSaveTimer = useRef(null);
   const printRef = useRef(null);
@@ -90,13 +91,27 @@ export default function Builder() {
     setStep(0);
   };
 
-  const handleDownload = useReactToPrint({
-    contentRef: printRef,
-    documentTitle: resume?.title || 'resume',
-    onBeforeGetContent: () => toast.loading('Opening print dialog...', { id: 'pdf' }),
-    onAfterPrint: () => toast.success('Generated successfully!', { id: 'pdf' }),
-    onPrintError: () => toast.error('PDF generation failed', { id: 'pdf' }),
-  });
+  const handleDownload = async () => {
+    try {
+      setIsGenerating(true);
+      const res = await api.get(`/pdf/${id}`, { responseType: 'blob' });
+      
+      const url = window.URL.createObjectURL(new Blob([res.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${resume.title || 'resume'}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      
+      toast.success('Generated successfully!');
+    } catch (err) {
+      console.error('Download error:', err);
+      toast.error('Failed to generate PDF');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   const handleShare = async () => {
     try {
@@ -280,45 +295,65 @@ export default function Builder() {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-5">
-            <div className="hidden sm:flex items-center gap-1">
-              <button onClick={() => setZoom(z => Math.max(0.4, z - 0.1))} className="p-2 rounded-lg transition-colors" style={{ color: 'var(--token-text-secondary)' }} onMouseEnter={e => e.currentTarget.style.background = 'var(--token-bg-subtle)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}><FiZoomOut size={16} /></button>
-              <span className="text-[13px] font-mono w-12 text-center" style={{ color: 'var(--token-text-primary)' }}>{Math.round(zoom * 100)}%</span>
-              <button onClick={() => setZoom(z => Math.min(1.5, z + 0.1))} className="p-2 rounded-lg transition-colors" style={{ color: 'var(--token-text-secondary)' }} onMouseEnter={e => e.currentTarget.style.background = 'var(--token-bg-subtle)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}><FiZoomIn size={16} /></button>
-            </div>
-
-            <div className="w-px h-6 hidden sm:block" style={{ background: 'var(--token-border)' }} />
-
-            <div className="flex items-center gap-3">
-              <button onClick={handleShare} className="w-10 h-10 flex items-center justify-center rounded-xl transition-all border shadow-sm group"
-               style={{ background: 'var(--token-surface)', border: '1px solid var(--token-border)', color: 'var(--token-text-secondary)' }}
-               onMouseEnter={e => { e.currentTarget.style.background = 'var(--token-bg-subtle)'; e.currentTarget.style.color = 'var(--token-text-primary)'; e.currentTarget.style.borderColor = 'var(--token-border-strong)' }}
-               onMouseLeave={e => { e.currentTarget.style.background = 'var(--token-surface)'; e.currentTarget.style.color = 'var(--token-text-secondary)'; e.currentTarget.style.borderColor = 'var(--token-border)' }}><FiShare2 size={16} className="transition-transform group-hover:scale-110" /></button>
-              <button onClick={handleDownload} className="flex items-center justify-center gap-2 px-8 h-10 rounded-xl text-[14px] font-black text-white transition-all active:scale-95 shadow-xl shadow-blue-500/20"
-                style={{ background: 'linear-gradient(135deg, var(--token-accent), var(--color-accent-900))' }}>
-                <FiDownload size={16} /> <span className="hidden sm:inline">Export PDF</span>
-              </button>
-            </div>
+          <div className="flex items-center gap-3">
+            <button onClick={handleShare} className="w-10 h-10 flex items-center justify-center rounded-xl transition-all border shadow-sm group"
+             style={{ background: 'var(--token-surface)', border: '1px solid var(--token-border)', color: 'var(--token-text-secondary)' }}
+             onMouseEnter={e => { e.currentTarget.style.background = 'var(--token-bg-subtle)'; e.currentTarget.style.color = 'var(--token-text-primary)'; e.currentTarget.style.borderColor = 'var(--token-border-strong)' }}
+             onMouseLeave={e => { e.currentTarget.style.background = 'var(--token-surface)'; e.currentTarget.style.color = 'var(--token-text-secondary)'; e.currentTarget.style.borderColor = 'var(--token-border)' }}><FiShare2 size={16} className="transition-transform group-hover:scale-110" /></button>
+            <button onClick={handleDownload} className="flex items-center justify-center gap-2 px-8 h-10 rounded-xl text-[14px] font-black text-white transition-all active:scale-95 shadow-xl shadow-blue-500/20"
+              style={{ background: 'linear-gradient(135deg, var(--token-accent), var(--color-accent-900))' }}>
+              <FiDownload size={16} /> <span className="hidden sm:inline">Export PDF</span>
+            </button>
           </div>
         </div>
 
         {/* Absolute infinite grid space */}
-        <div className="flex-1 overflow-auto thin-scroll relative py-12 flex justify-center w-full shadow-inner">
-          <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, rgba(15,23,42,0.06) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="flex-1 overflow-auto thin-scroll relative py-12 flex flex-col items-center w-full" style={{ background: 'var(--token-bg-muted)' }}>
+          <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, rgba(15,23,42,0.08) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
-          <div className="relative z-10 w-full flex justify-center mt-4">
-            <motion.div animate={{ scale: zoom }} transition={{ duration: 0.2 }} style={{ transformOrigin: 'top center', width: '794px', flexShrink: 0 }}>
-              <div ref={printRef} id="resume-print-root" style={{ borderRadius: '0px', overflow: 'hidden', boxShadow: 'var(--shadow-xl)', border: '1px solid var(--token-border)' }}>
+          <div className="relative z-10 w-full flex justify-center mt-4 mb-24">
+            <motion.div animate={{ scale: zoom }} transition={{ duration: 0.2 }} style={{ transformOrigin: 'top center', width: '210mm', flexShrink: 0 }}>
+              <div ref={printRef} id="resume-print-root" style={{ borderRadius: '0px', overflow: 'visible', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--token-border)', background: '#fff' }}>
                 <ResumePreview resume={resume} selectedTemplate={selectedTemplate} />
               </div>
             </motion.div>
+          </div>
+
+          {/* Floating Zoom Controls (Canva style) */}
+          <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-2 rounded-2xl z-30 shadow-2xl border" 
+            style={{ background: 'rgba(255, 255, 255, 0.9)', backdropFilter: 'blur(10px)', borderColor: 'var(--token-border)' }}>
+            <button onClick={() => setZoom(z => Math.max(0.4, z - 0.1))} className="p-2 rounded-lg hover:bg-slate-100 transition-colors" style={{ color: 'var(--token-text-primary)' }}><FiZoomOut size={16} /></button>
+            <div className="w-px h-4 bg-slate-200" />
+            <span className="text-[13px] font-black w-14 text-center tabular-nums" style={{ color: 'var(--token-text-primary)' }}>{Math.round(zoom * 100)}%</span>
+            <div className="w-px h-4 bg-slate-200" />
+            <button onClick={() => setZoom(z => Math.min(1.5, z + 0.1))} className="p-2 rounded-lg hover:bg-slate-100 transition-colors" style={{ color: 'var(--token-text-primary)' }}><FiZoomIn size={16} /></button>
+            <div className="w-px h-4 bg-slate-200" />
+            <button onClick={() => setZoom(0.75)} title="Reset Zoom" className="p-2 rounded-lg hover:bg-slate-100 transition-colors" style={{ color: 'var(--token-text-secondary)' }}><FiMaximize2 size={16} /></button>
           </div>
         </div>
 
       </div>
 
-      {/* Modals */}
+      {/* Modals & Overlays */}
       <AnimatePresence>
+        {isGenerating && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white/80 backdrop-blur-md">
+            <div className="w-64 flex flex-col items-center text-center">
+              <div className="relative w-16 h-16 mb-6">
+                <div className="absolute inset-0 rounded-2xl border-4 border-slate-100" />
+                <motion.div className="absolute inset-0 rounded-2xl border-4 border-t-blue-600" 
+                  animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} />
+              </div>
+              <h3 className="text-[18px] font-black tracking-tight text-slate-900 mb-2">Preparing Your Design</h3>
+              <p className="text-[13px] font-medium text-slate-500 leading-relaxed px-4">We're rendering your resume with pixel perfection. This will take just a moment.</p>
+              
+              <div className="mt-8 w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+                <motion.div className="h-full bg-blue-600" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 3, ease: "easeInOut" }} />
+              </div>
+            </div>
+          </motion.div>
+        )}
         {showImport && <ImportResume onImport={handleImportData} onClose={() => setShowImport(false)} />}
         {showGallery && <TemplateGallery resume={resume} current={selectedTemplate || resume.template || 'modernPro'} onSelect={handleTemplateSelect} onClose={() => setShowGallery(false)} />}
       </AnimatePresence>

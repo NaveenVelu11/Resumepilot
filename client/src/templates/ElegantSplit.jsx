@@ -6,7 +6,7 @@ export default function ElegantSplit({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="flex w-[794px] min-h-[1123px] bg-white" style={buildRootStyle(style)}>
+    <div className="flex w-full min-h-[1123px] bg-white" style={buildRootStyle(style)}>
       {/* Thin decorative left strip */}
       <div className="w-[8px] shrink-0" style={{ background: `linear-gradient(180deg, ${c}, ${c}55)` }} />
 

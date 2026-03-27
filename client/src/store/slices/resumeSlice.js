@@ -50,6 +50,34 @@ const resumeSlice = createSlice({
       if (state.current) state.current = { ...state.current, template: action.payload };
     },
     clearCurrent: (state) => { state.current = null; state.selectedTemplate = null; },
+    mergeParsedData: (state, action) => {
+      if (!state.current) return;
+      const data = action.payload;
+      
+      // Personal Info: Merge only if target is empty
+      if (data.personalInfo) {
+        Object.keys(data.personalInfo).forEach(key => {
+          if (!state.current.personalInfo[key]) {
+            state.current.personalInfo[key] = data.personalInfo[key];
+          }
+        });
+      }
+
+      // Arrays: Append new items
+      if (data.experience) state.current.experience.push(...data.experience);
+      if (data.education) state.current.education.push(...data.education);
+      if (data.projects) state.current.projects.push(...data.projects);
+      if (data.skills) {
+        data.skills.forEach(newSkill => {
+          const existing = state.current.skills.find(s => s.category.toLowerCase() === newSkill.category.toLowerCase());
+          if (existing) {
+            existing.items = [...new Set([...existing.items, ...newSkill.items])];
+          } else {
+            state.current.skills.push(newSkill);
+          }
+        });
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -87,5 +115,5 @@ const resumeSlice = createSlice({
   },
 });
 
-export const { setCurrentResume, updateCurrentField, setSelectedTemplate, clearCurrent } = resumeSlice.actions;
+export const { setCurrentResume, updateCurrentField, setSelectedTemplate, clearCurrent, mergeParsedData } = resumeSlice.actions;
 export default resumeSlice.reducer;

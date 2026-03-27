@@ -6,7 +6,7 @@ export default function BoldCreative({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white" style={buildRootStyle(style)}>
+    <div className="w-full min-h-[1123px] bg-white" style={buildRootStyle(style)}>
       {/* Giant header */}
       <div className="relative p-10 overflow-hidden" style={{ background: c }}>
         <div className="absolute top-0 right-0 w-48 h-48 rounded-full opacity-10 bg-white translate-x-16 -translate-y-16" />

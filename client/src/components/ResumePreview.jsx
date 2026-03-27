@@ -2,13 +2,13 @@ import { useSelector } from 'react-redux';
 import { templateMap } from '../templates';
 import { normalizeResume } from '../utils/normalizeResume';
 
-export default function ResumePreview({ resume, styleOverride, selectedTemplate }) {
+export default function ResumePreview({ resume, styleOverride, selectedTemplate, isPrint = false }) {
   const globalStyle = useSelector(s => s.style);
   const reduxSelectedTemplate = useSelector(s => s.resume.selectedTemplate);
   const style = styleOverride || globalStyle;
 
   if (!resume) return (
-    <div className="w-[794px] min-h-[400px] bg-white flex items-center justify-center text-gray-300 text-sm">
+    <div className={`${isPrint ? 'w-full' : 'w-[210mm]'} min-h-[400px] bg-white flex items-center justify-center text-gray-300 text-sm`}>
       No resume data
     </div>
   );
@@ -21,7 +21,7 @@ export default function ResumePreview({ resume, styleOverride, selectedTemplate 
   const Template = templateMap[templateKey] || templateMap['modernPro'];
 
   return (
-    <div className="w-[794px] overflow-hidden shadow-lg">
+    <div className={`${isPrint ? 'w-full' : 'w-[210mm] shadow-lg'} overflow-visible`}>
       <Template data={data} style={mergedStyle} />
     </div>
   );

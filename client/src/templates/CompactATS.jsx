@@ -8,7 +8,7 @@ export default function CompactATS({ data, style }) {
   const Divider = () => <div className="h-px bg-gray-300 my-3" />;
 
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-10"
+    <div className="w-full h-fit min-h-[1123px] bg-white p-10 print:p-0 print:min-h-0 print:h-auto"
       style={buildRootStyle(style)}>
       {/* Header — plain text, ATS safe */}
       <div className="text-center mb-4">

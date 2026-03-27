@@ -6,7 +6,7 @@ export default function MinimalElite({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-12" style={buildRootStyle(style)}>
+    <div className="w-full h-fit min-h-[1123px] bg-white p-12 print:min-h-0 print:h-auto print:p-0" style={buildRootStyle(style)}>
       {/* Header */}
       <div className="mb-6 pb-4 border-b-2" style={{ borderColor: c }}>
         <Heading style={{ color: c }}>{p.fullName}</Heading>

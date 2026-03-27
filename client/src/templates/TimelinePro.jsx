@@ -7,7 +7,7 @@ export default function TimelinePro({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="flex w-[794px] min-h-[1123px] bg-white" style={buildRootStyle(style)}>
+    <div className="flex w-full min-h-[1123px] bg-white" style={buildRootStyle(style)}>
       {/* Narrow sidebar */}
       <div className="w-[200px] shrink-0 pt-10 pb-10 pl-10 pr-6 space-y-5" style={{ background: '#f8f9fa' }}>
         <div>

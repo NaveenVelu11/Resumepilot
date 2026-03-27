@@ -12,7 +12,7 @@ export default function ProfessionalATS({ data, style }) {
   );
 
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-12"
+    <div className="w-full h-fit min-h-[1123px] bg-white p-12 print:p-0 print:min-h-0 print:h-auto"
       style={buildRootStyle(style)}>
       {/* Header */}
       <div className="text-center mb-6">

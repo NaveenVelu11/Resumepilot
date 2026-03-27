@@ -6,7 +6,7 @@ export default function InfographicPro({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="flex w-[794px] min-h-[1123px]" style={buildRootStyle(style)}>
+    <div className="flex w-full min-h-[1123px]" style={buildRootStyle(style)}>
       {/* Dark sidebar */}
       <div className="w-[230px] shrink-0 pt-10 pb-10 pl-10 pr-6 flex flex-col gap-6" style={{ background: '#1e293b', color: '#e2e8f0' }}>
         {/* Avatar circle */}

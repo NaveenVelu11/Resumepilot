@@ -6,7 +6,7 @@ export default function CreativeGrid({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white" style={buildRootStyle(style)}>
+    <div className="w-full min-h-[1123px] bg-white" style={buildRootStyle(style)}>
       {/* Bold top header */}
       <div className="px-10 py-10" style={{ background: `${c}15` }}>
         <div className="flex items-end justify-between">

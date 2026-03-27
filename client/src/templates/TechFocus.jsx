@@ -7,7 +7,7 @@ export default function TechFocus({ data, style }) {
   const c = style.primaryColor;
 
   return (
-    <div className="flex w-[794px] min-h-[1123px] bg-white" style={buildRootStyle(style)}>
+    <div className="flex h-fit min-h-[1123px] w-full bg-white print:min-h-0 print:h-auto" style={buildRootStyle(style)}>
       {/* Left sidebar */}
       <div className="w-[220px] shrink-0 pt-10 pb-10 pl-10 pr-6 flex flex-col gap-5" style={{ background: '#0f172a', color: '#e2e8f0' }}>
         <div>

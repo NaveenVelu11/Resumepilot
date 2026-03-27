@@ -50,8 +50,8 @@ export default function PublicResume() {
 
       {/* Resume — scrollable on mobile */}
       <div className="max-w-4xl mx-auto overflow-x-auto">
-        <div className="min-w-[794px]">
-          <div className="shadow-xl rounded-sm overflow-hidden">
+        <div className="min-w-[210mm] max-w-[210mm] mx-auto">
+          <div className="shadow-xl rounded-sm overflow-hidden bg-white">
             <ResumePreview resume={resume} />
           </div>
         </div>

@@ -7,7 +7,7 @@ export default function ExecutivePro({ data, style }) {
   const rootStyle = { ...buildRootStyle(style) };
 
   return (
-    <div className="w-[794px] min-h-[1123px] bg-white p-12" style={rootStyle}>
+    <div className="w-full h-fit min-h-[1123px] bg-white p-12 print:p-0 print:min-h-0 print:h-auto" style={rootStyle}>
       {/* Centered header */}
       <div className="text-center mb-6 pb-5" style={{ borderBottom: `3px double ${c}` }}>
         <Heading style={{ color: '#1a1a1a', fontSize: '28px', letterSpacing: '3px', textTransform: 'uppercase' }}>

@@ -17,7 +17,7 @@ export default function DarkElite({ data, style }) {
   );
 
   return (
-    <div className="w-[794px] min-h-[1123px]" style={{ ...buildRootStyle(style), background: '#0f172a', color: '#e2e8f0' }}>
+    <div className="w-full min-h-[1123px]" style={{ ...buildRootStyle(style), background: '#0f172a', color: '#e2e8f0' }}>
       {/* Header */}
       <div className="px-10 py-10 border-b" style={{ borderColor: `${c}30` }}>
         <Heading style={{ color: c, fontSize: '26px' }}>{p.fullName}</Heading>
